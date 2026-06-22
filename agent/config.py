@@ -43,6 +43,13 @@ class Config(BaseModel):
     yolo_mode: bool = False  # Auto-approve all tool calls without confirmation
     max_iterations: int = 300  # Max LLM calls per agent turn (-1 = unlimited)
 
+    # Reasoning search parameters (shallow Tree-of-Thought)
+    reasoning_search_enabled: bool = False
+    reasoning_search_n_candidates: int = 3
+    reasoning_search_timeout: int = 60
+    reasoning_search_token_budget: int = 4000
+    reasoning_search_max_concurrency: int = 1
+
     # Permission control parameters
     confirm_cpu_jobs: bool = True
     auto_file_upload: bool = False

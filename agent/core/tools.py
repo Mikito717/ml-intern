@@ -50,6 +50,10 @@ from agent.tools.plan_tool import PLAN_TOOL_SPEC, plan_tool_handler
 from agent.tools.research_tool import RESEARCH_TOOL_SPEC, research_handler
 from agent.tools.sandbox_tool import get_sandbox_tools
 from agent.tools.web_search_tool import WEB_SEARCH_TOOL_SPEC, web_search_handler
+from agent.tools.reasoning_search import (
+    REASONING_SEARCH_TOOL_SPEC,
+    reasoning_search_handler,
+)
 
 # Suppress aiohttp deprecation warning
 warnings.filterwarnings(
@@ -294,6 +298,13 @@ def create_builtin_tools(local_mode: bool = False) -> list[ToolSpec]:
             description=RESEARCH_TOOL_SPEC["description"],
             parameters=RESEARCH_TOOL_SPEC["parameters"],
             handler=research_handler,
+        ),
+        # Reasoning search tool (Tree-of-Thought depth=1)
+        ToolSpec(
+            name=REASONING_SEARCH_TOOL_SPEC["name"],
+            description=REASONING_SEARCH_TOOL_SPEC["description"],
+            parameters=REASONING_SEARCH_TOOL_SPEC["parameters"],
+            handler=reasoning_search_handler,
         ),
         # Documentation search tools
         ToolSpec(
